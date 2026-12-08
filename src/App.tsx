@@ -4,7 +4,6 @@ import { Navbar } from '@/components/layout/Navbar'
 import { About } from '@/components/sections/About'
 import { Collabs } from '@/components/sections/Collabs'
 import { Hero } from '@/components/sections/Hero'
-import { Marquee } from '@/components/sections/Marquee'
 import { Reels } from '@/components/sections/Reels'
 import { Stats } from '@/components/sections/Stats'
 
@@ -20,7 +19,6 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
-        <Marquee />
         <Stats />
         <Collabs />
         <Reels />

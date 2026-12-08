@@ -32,7 +32,7 @@ src/
 ├── types/content.ts         # content types
 ├── components/
 │   ├── layout/              # Navbar, Footer, MobileCta
-│   ├── sections/            # Hero, Marquee, Stats, Reels, Collabs, About
+│   ├── sections/            # Hero, Stats, Collabs, Reels, About
 │   ├── ui/                  # Reusable primitives (Button, Reveal, Container, SectionHeading)
 │   └── icons/               # Inline SVG icons
 ├── hooks/                   # useInView, useCountUp, usePrefersReducedMotion
