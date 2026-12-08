@@ -1,0 +1,41 @@
+/*
+ * Tailwind v4 entry point.
+ * Tailwind requires exactly one stylesheet to load itself and declare design tokens.
+ * Do NOT add component styles here — all styling lives in utility classes inside the components.
+ */
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --color-ink: #0e0b0a;
+  --color-ink-soft: #1a1513;
+  --color-cream: #f6efe6;
+  --color-flame: #ff4d2e;
+  --color-lime: #d4ff3a;
+  --color-lilac: #c9b6ff;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--tw-rotate, 0));
+    }
+    50% {
+      transform: translateY(-10px) rotate(var(--tw-rotate, 0));
+    }
+  }
+}
