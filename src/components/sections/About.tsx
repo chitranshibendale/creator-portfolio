@@ -7,7 +7,7 @@ const FACTS = [
   { label: 'Based in', value: profile.city },
   { label: 'Age', value: `${profile.age}` },
   { label: 'Creating', value: profile.niches.slice(0, 3).join(' · ') },
-  { label: 'Languages', value: 'English · Hindi · Telugu' }, // TODO: confirm
+  { label: 'Languages', value: 'English · Hindi · Marathi' },
 ] as const
 
 export function About() {
