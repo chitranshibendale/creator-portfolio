@@ -5,8 +5,8 @@ import { contactUrl } from '@/lib/links'
 import { Container } from '@/components/ui/Container'
 
 const NAV_ITEMS = [
-  { href: '#work', label: 'Work' },
   { href: '#collabs', label: 'Collabs' },
+  { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
 ] as const
 

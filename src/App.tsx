@@ -22,8 +22,8 @@ export default function App() {
         <Hero />
         <Marquee />
         <Stats />
-        <Reels />
         <Collabs />
+        <Reels />
         <About />
       </main>
       <Footer />
