@@ -1,67 +1,19 @@
 import { useId, useState } from 'react'
 import { profile } from '@/config/profile'
-import { cn } from '@/lib/cn'
 import { formatDate, formatViews } from '@/lib/format'
-import { instagramProfileUrl, instagramReelUrl } from '@/lib/links'
+import { instagramProfileUrl } from '@/lib/links'
 import { viralReels } from '@/lib/reels'
-import type { Reel } from '@/types/content'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
-import { Reveal } from '@/components/ui/Reveal'
+import { ReelPreviewCard } from '@/components/ui/ReelPreviewCard'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { ArrowUpRightIcon, InstagramIcon, PlayIcon } from '@/components/icons'
+import { ArrowUpRightIcon } from '@/components/icons'
 
-/** Reels visible before "Show all" — keeps the page short. */
-const INITIAL_COUNT = 8
-
-const GRADIENTS = [
-  'from-flame via-lilac to-lime',
-  'from-lilac via-flame to-ink-soft',
-  'from-lime via-lilac to-flame',
-  'from-ink-soft via-flame to-lilac',
-] as const
-
-function ReelCard({ reel, rank }: { reel: Reel & { views: number }; rank: number }) {
-  const views = formatViews(reel.views)
-
-  return (
-    <a
-      href={instagramReelUrl(reel.id)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Reel ranked #${rank} with ${views} views — watch on Instagram (opens in a new tab)`}
-      className={cn(
-        'group relative flex aspect-9/16 flex-col justify-between overflow-hidden rounded-[1.75rem] bg-linear-to-br p-4 ring-1 ring-cream/10',
-        'transition-transform duration-500 ease-out hover:-translate-y-2 hover:rotate-[-1deg]',
-        'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime',
-        GRADIENTS[(rank - 1) % GRADIENTS.length],
-      )}
-    >
-      <div className="flex items-start justify-between">
-        <span className="rounded-full bg-ink/70 px-3 py-1 text-xs font-bold text-cream backdrop-blur">
-          #{rank}
-        </span>
-        <InstagramIcon className="size-5 text-ink/70" />
-      </div>
-
-      <span className="mx-auto grid size-12 place-items-center rounded-full bg-cream/90 text-ink transition-transform duration-300 group-hover:scale-110 sm:size-14">
-        <PlayIcon className="ml-0.5 size-5 sm:size-6" />
-      </span>
-
-      <div className="-mx-4 -mb-4 flex items-end justify-between gap-2 bg-linear-to-t from-ink/90 via-ink/50 to-transparent p-4 pt-12">
-        <p className="leading-none text-cream">
-          <span className="block text-3xl font-extrabold tracking-tighter sm:text-4xl">
-            {views}
-          </span>
-          <span className="text-xs font-semibold tracking-widest text-cream/70 uppercase">
-            views
-          </span>
-        </p>
-        <ArrowUpRightIcon className="size-5 shrink-0 text-cream transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </div>
-    </a>
-  )
-}
+/**
+ * Reels rendered before "Show all". Each one is a live Instagram player, so this is kept small
+ * for page weight; 6 fills two rows on desktop. Players also lazy-load as they near the screen.
+ */
+const INITIAL_COUNT = 6
 
 export function Reels() {
   const [expanded, setExpanded] = useState(false)
@@ -79,15 +31,33 @@ export function Reels() {
           Reels that <span className="font-serif font-normal text-flame italic">broke</span> the
           algorithm.
         </SectionHeading>
+      </Container>
 
-        <ul id={listId} className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      {/* Swipeable rail on phones; grid from tablet up. Cards stay ≥326px, Instagram's minimum embed width. */}
+      <Container className="px-0 md:px-8">
+        <ul
+          id={listId}
+          aria-label="Most viewed reels"
+          className="flex snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] items-start gap-4 overflow-x-auto px-5 pb-4 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+        >
           {visible.map((reel, i) => (
-            <Reveal as="li" key={reel.id} delay={(i % INITIAL_COUNT) * 70}>
-              <ReelCard reel={reel} rank={i + 1} />
-            </Reveal>
+            <li
+              key={reel.id}
+              className="w-[max(326px,calc(100vw-3rem))] max-w-sm shrink-0 snap-start md:w-auto md:max-w-none"
+            >
+              <ReelPreviewCard
+                reel={reel}
+                heading={`#${i + 1}`}
+                subheading={i === 0 ? 'Most viral reel' : undefined}
+                embedTitle={`Reel ranked #${i + 1} with ${formatViews(reel.views)} views`}
+              />
+            </li>
           ))}
         </ul>
+      </Container>
 
+      <Container>
+        <p className="mt-2 text-center text-sm text-cream/50 md:hidden">Swipe for more →</p>
         <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
           <p className="text-sm text-cream/50">Views as of {formatDate(profile.viewsAsOf)}</p>
           <div className="flex flex-wrap justify-center gap-3">
