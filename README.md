@@ -17,11 +17,12 @@ npm run format     # prettier (also sorts Tailwind classes)
 
 ## Editing content
 
-All copy lives in **`src/config/profile.ts`** — name, bio, stats, reels, brands and socials.
-Search for `TODO` to find every placeholder that must be replaced before sharing.
+All content lives in **`src/config/profile.ts`**.
 
-- **Reels:** paste the Instagram link into `url`. Optionally drop a cover image in `public/reels/` and set `thumbnail: '/reels/name.jpg'`.
-- **Brands:** the "Brands I've created with" section appears automatically once `brands` has entries.
+- **Add a reel:** copy the shortcode from the link (`instagram.com/reel/<shortcode>/`) and add `{ id, views }`. Tracking parameters (`?igsh=…`) are not needed.
+- **Brand collab:** add `brand` (and optional `description`) — it moves to the "Brand collabs" section and plays inline via Instagram's player.
+- **Stats** (total views, top reel, average, reels past 100K) are calculated from the reel views automatically. Update `viewsAsOf` when you refresh numbers.
+- **Contact:** "Let's collab" buttons open an Instagram DM. Set `email` to switch them to email instead.
 
 ## Project structure
 
@@ -31,11 +32,11 @@ src/
 ├── types/content.ts         # content types
 ├── components/
 │   ├── layout/              # Navbar, Footer, MobileCta
-│   ├── sections/            # Hero, Marquee, Reels, Stats, About, Brands
+│   ├── sections/            # Hero, Marquee, Stats, Reels, Collabs, About
 │   ├── ui/                  # Reusable primitives (Button, Reveal, Container, SectionHeading)
 │   └── icons/               # Inline SVG icons
 ├── hooks/                   # useInView, useCountUp, usePrefersReducedMotion
-├── lib/                     # helpers (cn, link builders)
+├── lib/                     # helpers: links, formatting, reel stats
 └── index.css                # Tailwind entry + design tokens only (no custom CSS)
 ```
 

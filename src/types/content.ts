@@ -1,4 +1,4 @@
-export type SocialPlatform = 'instagram' | 'youtube'
+export type SocialPlatform = 'instagram'
 
 export interface SocialLink {
   platform: SocialPlatform
@@ -7,39 +7,39 @@ export interface SocialLink {
 }
 
 export interface Stat {
-  /** Numeric part, animated on scroll (e.g. 250 for "250K+"). */
+  /** Numeric part, animated on scroll (e.g. 3.3 for "3.3M+"). */
   value: number
-  /** Appended after the number, e.g. "K+", "M", "%". */
+  /** Appended after the number, e.g. "K+", "M". */
   suffix?: string
-  /** Decimal places to render, e.g. 1 for "4.8%". */
+  /** Decimal places to render, e.g. 1 for "3.3M". */
   decimals?: number
   label: string
 }
 
 export interface Reel {
+  /** Instagram shortcode — the part after /reel/ in the link. */
   id: string
-  title: string
-  /** Public Instagram/YouTube link. Leave empty until the real link is available. */
-  url: string
-  /** Display string such as "2.1M". */
-  views?: string
-  /** Path to an image in /public, e.g. "/reels/goa-trip.jpg". Falls back to a gradient. */
-  thumbnail?: string
-  tag: string
+  /** View count at the time of `Profile.viewsAsOf`. Omit if unknown. */
+  views?: number
+  /** Set for paid brand collaborations. */
+  brand?: string
+  /** Short description of the collab, shown on the brand card. */
+  description?: string
 }
 
 export interface Profile {
   name: string
+  /** Instagram username without the "@". */
+  instagram: string
   role: string
   age: number
   city: string
   tagline: string
   bio: string[]
   niches: string[]
-  email: string
-  stats: Stat[]
+  /** Optional business email. When empty, "collab" buttons open an Instagram DM instead. */
+  email?: string
+  /** ISO date the view counts were captured. */
+  viewsAsOf: string
   reels: Reel[]
-  /** Past brand collaborations. The section hides itself when empty. */
-  brands: string[]
-  socials: SocialLink[]
 }

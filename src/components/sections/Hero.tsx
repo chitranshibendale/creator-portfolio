@@ -1,5 +1,7 @@
 import { profile } from '@/config/profile'
-import { mailtoLink } from '@/lib/links'
+import { formatViews } from '@/lib/format'
+import { contactUrl, instagramReelUrl } from '@/lib/links'
+import { topReel } from '@/lib/reels'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { ArrowUpRightIcon, MapPinIcon, PlayIcon, SparkleIcon } from '@/components/icons'
@@ -32,33 +34,41 @@ function SpinningBadge() {
 }
 
 function PhoneMock() {
-  const featured = profile.reels[0]
+  const views = topReel ? formatViews(topReel.views) : undefined
 
   return (
     <div className="relative mx-auto w-56 rotate-3 sm:w-64 lg:w-72">
-      <div className="relative aspect-9/16 overflow-hidden rounded-[2.5rem] border-[6px] border-cream/90 bg-linear-to-br from-flame via-lilac to-lime shadow-2xl shadow-flame/25">
-        <div className="absolute inset-x-0 top-0 mx-auto mt-3 h-5 w-20 rounded-full bg-ink" />
-        <div className="absolute inset-0 grid place-items-center">
-          <span className="grid size-16 place-items-center rounded-full bg-ink/85 text-cream backdrop-blur">
-            <PlayIcon className="ml-1 size-7" />
-          </span>
+      <a
+        href={topReel ? instagramReelUrl(topReel.id) : '#work'}
+        target={topReel ? '_blank' : undefined}
+        rel={topReel ? 'noopener noreferrer' : undefined}
+        aria-label={
+          views ? `Watch my most viral reel, ${views} views, on Instagram` : 'See my reels'
+        }
+        className="relative block aspect-9/16 transition-transform duration-500 hover:-rotate-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
+      >
+        <div className="relative size-full overflow-hidden rounded-[2.5rem] border-[6px] border-cream/90 bg-linear-to-br from-flame via-lilac to-lime shadow-2xl shadow-flame/25">
+          <div className="absolute inset-x-0 top-0 mx-auto mt-3 h-5 w-20 rounded-full bg-ink" />
+          <div className="absolute inset-0 grid place-items-center">
+            <span className="grid size-16 place-items-center rounded-full bg-ink/85 text-cream backdrop-blur">
+              <PlayIcon className="ml-1 size-7" />
+            </span>
+          </div>
+          <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/80 to-transparent p-5 pt-16">
+            <p className="text-sm font-semibold text-cream">@{profile.instagram}</p>
+            <p className="font-serif text-xl text-cream italic">“My most viral reel”</p>
+          </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/80 to-transparent p-5 pt-16">
-          <p className="text-sm font-semibold text-cream">{profile.name}</p>
-          <p className="font-serif text-xl text-cream italic">
-            “{featured?.title ?? 'Latest drop'}”
-          </p>
-        </div>
-      </div>
+      </a>
 
       {/* Floating stickers */}
       <span className="absolute top-10 -right-6 -rotate-6 rounded-2xl bg-cream px-3 py-2 text-sm font-bold text-ink shadow-lg motion-safe:animate-float sm:-right-12">
         <MapPinIcon className="mr-1 inline size-4 -translate-y-px text-flame" />
         {profile.city}
       </span>
-      {featured?.views && (
+      {views && (
         <span className="absolute top-1/2 -left-8 rotate-[-8deg] rounded-full bg-ink px-4 py-2 text-sm font-bold text-lime shadow-lg ring-1 ring-cream/15 [animation-delay:1.5s] motion-safe:animate-float sm:-left-16">
-          ▶ {featured.views} views
+          ▶ {views} views
         </span>
       )}
       <SpinningBadge />
@@ -108,7 +118,7 @@ export function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href={mailtoLink(profile.email)} icon={<ArrowUpRightIcon />}>
+            <ButtonLink href={contactUrl} icon={<ArrowUpRightIcon />}>
               Work with me
             </ButtonLink>
             <ButtonLink href="#work" variant="ghost">

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { profile } from '@/config/profile'
 import { cn } from '@/lib/cn'
-import { mailtoLink } from '@/lib/links'
+import { contactUrl } from '@/lib/links'
 import { Container } from '@/components/ui/Container'
 
 const NAV_ITEMS = [
   { href: '#work', label: 'Work' },
+  { href: '#collabs', label: 'Collabs' },
   { href: '#about', label: 'About' },
 ] as const
 
@@ -50,7 +51,9 @@ export function Navbar() {
             ))}
           </ul>
           <a
-            href={mailtoLink(profile.email)}
+            href={contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-10 items-center rounded-full bg-cream px-4 text-sm font-semibold text-ink transition-colors hover:bg-lime"
           >
             Let&apos;s collab

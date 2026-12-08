@@ -1,7 +1,7 @@
-import { profile } from '@/config/profile'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useInView } from '@/hooks/useInView'
 import { cn } from '@/lib/cn'
+import { stats } from '@/lib/reels'
 import type { Stat } from '@/types/content'
 import { Container } from '@/components/ui/Container'
 
@@ -24,11 +24,13 @@ function StatCard({ stat, accent, start }: { stat: Stat; accent: string; start: 
 export function Stats() {
   const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.3 })
 
+  if (stats.length === 0) return null
+
   return (
-    <section aria-label="Audience statistics" className="pb-8">
+    <section aria-label="Audience statistics" className="pt-24 md:pt-32">
       <Container>
         <div ref={ref} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {profile.stats.map((stat, i) => (
+          {stats.map((stat, i) => (
             <StatCard
               key={stat.label}
               stat={stat}

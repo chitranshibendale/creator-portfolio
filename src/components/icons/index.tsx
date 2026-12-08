@@ -55,17 +55,3 @@ export const InstagramIcon = (props: IconProps) => (
     <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
   </svg>
 )
-
-export const YouTubeIcon = (props: IconProps) => (
-  <svg {...base(props)}>
-    <rect x="2.5" y="5" width="19" height="14" rx="4" />
-    <path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" />
-  </svg>
-)
-
-export const MailIcon = (props: IconProps) => (
-  <svg {...base(props)}>
-    <rect x="3" y="5" width="18" height="14" rx="3" />
-    <path d="m4 7 8 6 8-6" />
-  </svg>
-)

@@ -2,7 +2,7 @@ import { Footer } from '@/components/layout/Footer'
 import { MobileCta } from '@/components/layout/MobileCta'
 import { Navbar } from '@/components/layout/Navbar'
 import { About } from '@/components/sections/About'
-import { Brands } from '@/components/sections/Brands'
+import { Collabs } from '@/components/sections/Collabs'
 import { Hero } from '@/components/sections/Hero'
 import { Marquee } from '@/components/sections/Marquee'
 import { Reels } from '@/components/sections/Reels'
@@ -21,10 +21,10 @@ export default function App() {
       <main id="main">
         <Hero />
         <Marquee />
-        <Reels />
         <Stats />
+        <Reels />
+        <Collabs />
         <About />
-        <Brands />
       </main>
       <Footer />
       <MobileCta />
