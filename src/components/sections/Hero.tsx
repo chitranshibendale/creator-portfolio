@@ -1,6 +1,6 @@
 import { profile } from '@/config/profile'
 import { formatViews } from '@/lib/format'
-import { contactUrl, instagramReelUrl } from '@/lib/links'
+import { contactUrl, instagramReelUrl, reelCoverUrl } from '@/lib/links'
 import { topReel } from '@/lib/reels'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
@@ -48,7 +48,17 @@ function PhoneMock() {
         className="relative block aspect-9/16 transition-transform duration-500 hover:-rotate-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
       >
         <div className="relative size-full overflow-hidden rounded-[2.5rem] border-[6px] border-cream/90 bg-linear-to-br from-flame via-lilac to-lime shadow-2xl shadow-flame/25">
-          <div className="absolute inset-x-0 top-0 mx-auto mt-3 h-5 w-20 rounded-full bg-ink" />
+          {topReel && (
+            <img
+              src={reelCoverUrl(topReel.id)}
+              alt=""
+              width={480}
+              height={852}
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover"
+            />
+          )}
+          <div className="absolute inset-x-0 top-0 z-10 mx-auto mt-3 h-5 w-20 rounded-full bg-ink" />
           <div className="absolute inset-0 grid place-items-center">
             <span className="grid size-16 place-items-center rounded-full bg-ink/85 text-cream backdrop-blur">
               <PlayIcon className="ml-1 size-7" />

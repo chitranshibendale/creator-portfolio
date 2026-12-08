@@ -19,8 +19,8 @@ npm run format     # prettier (also sorts Tailwind classes)
 
 All content lives in **`src/config/profile.ts`**.
 
-- **Add a reel:** copy the shortcode from the link (`instagram.com/reel/<shortcode>/`) and add `{ id, views }`. Tracking parameters (`?igsh=…`) are not needed.
-- **Brand collab:** add `brand` (and optional `description`) — it moves to the "Brand collabs" section and plays inline via Instagram's player.
+- **Add a reel:** copy the shortcode from the link (`instagram.com/reel/<shortcode>/`) and add `{ id, views }`. Tracking parameters (`?igsh=…`) are not needed. Then run `npm run covers` to save its cover image to `public/reels/` and commit it.
+- **Brand collab:** add `brand` (and optional `description`) — it moves to the "Brand collabs" section.
 - **Stats** (total views, top reel, average, reels past 100K) are calculated from the reel views automatically. Update `viewsAsOf` when you refresh numbers.
 - **Contact:** "Let's collab" buttons open an Instagram DM. Set `email` to switch them to email instead.
 

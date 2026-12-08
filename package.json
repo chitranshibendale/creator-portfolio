@@ -10,7 +10,8 @@
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "covers": "node scripts/fetch-reel-covers.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

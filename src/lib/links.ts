@@ -15,3 +15,6 @@ export const mailtoLink = (email: string, subject = 'Brand collaboration enquiry
 export const contactUrl: string = profile.email
   ? mailtoLink(profile.email)
   : instagramDmUrl(profile.instagram)
+
+/** Cover image saved by `npm run covers`. Respects Vite's base path (GitHub Pages sub-folder). */
+export const reelCoverUrl = (id: string): string => `${import.meta.env.BASE_URL}reels/${id}.jpg`
