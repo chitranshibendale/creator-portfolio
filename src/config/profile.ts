@@ -8,7 +8,7 @@ import type { Profile } from '@/types/content'
  * Stats are calculated from these numbers automatically.
  */
 export const profile: Profile = {
-  name: 'Chitranshi Bandale',
+  name: 'Chitranshi Bendale',
   instagram: 'chitranshibendale',
   role: 'Content Creator & Influencer',
   age: 25,
